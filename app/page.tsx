@@ -1,4 +1,4 @@
-import { FaDiscord, FaTwitter } from "react-icons/fa";
+import { FaCoins, FaDiscord, FaTwitter } from "react-icons/fa";
 import CopyDiscord from "./copy-discord";
 import Stars from "./stars";
 import ThemeToggle from "./theme-toggle";
@@ -7,6 +7,8 @@ import { companies, projects } from "./projects-data";
 
 const SHORT_TERM_OPEN = true;
 const LONG_TERM_OPEN = false;
+const TUTORING_OPEN = true;
+const HOURLY_RATE = 20;
 
 const SKILLS = [
 	{ title: "Gameplay systems", text: "Combat, abilities, round loops" },
@@ -38,11 +40,11 @@ function DevMeIcon() {
 	);
 }
 
-function RobloxIcon() {
+function RobloxIcon({ size = 16 }: { size?: number }) {
 	return (
 		<svg
-			width="16"
-			height="16"
+			width={size}
+			height={size}
 			viewBox="0 0 24 24"
 			fill="currentColor"
 			aria-hidden="true">
@@ -73,6 +75,7 @@ export default function Home() {
 					<a href="#work">Work</a>
 					<a href="#about">About</a>
 					<a href="#experience">Experience</a>
+					<a href="#pricing">Pricing</a>
 					<ThemeToggle />
 					<a
 						className="button button--solid button--small"
@@ -183,6 +186,97 @@ export default function Home() {
 
 				<section
 					className="section"
+					id="pricing"
+					aria-labelledby="pricing-title">
+					<div className="wrap">
+						<h2 id="pricing-title">Pricing &amp; tutoring</h2>
+						<div className="pricing-grid">
+							<article className="pricing-card">
+								<div className="pricing-head">
+									<h3>Commissions</h3>
+									<Status
+										label="Short-term"
+										open={SHORT_TERM_OPEN}
+									/>
+								</div>
+								<div className="pricing-rate">
+									<span className="pricing-amount">${HOURLY_RATE}</span>
+									<span className="pricing-unit">/ hr</span>
+								</div>
+								<p className="pricing-cadence">Hourly or fixed-scope quote</p>
+								<p className="pricing-desc">
+									Gameplay systems, interfaces, tooling, or jumping into an existing codebase.
+								</p>
+								<ul className="pricing-list">
+									<li>Hourly work or per-feature quotes</li>
+									<li>Clean, maintainable Luau</li>
+									<li>Fits into existing studio workflows</li>
+								</ul>
+								<div className="pricing-foot">
+									<a
+										className="button button--ghost button--small"
+										href="#contact">
+										Request a quote
+									</a>
+								</div>
+							</article>
+
+							<article className="pricing-card">
+								<div className="pricing-head">
+									<h3>Tutoring</h3>
+									<Status
+										label="Tutoring"
+										open={TUTORING_OPEN}
+									/>
+								</div>
+								<div className="pricing-rate">
+									<span className="pricing-amount">${HOURLY_RATE}</span>
+									<span className="pricing-unit">/ hr</span>
+								</div>
+								<p className="pricing-cadence">1-on-1 live session</p>
+								<p className="pricing-desc">
+									Live screen-share sessions on Discord for Luau fundamentals, architecture, UI, or
+									debugging your game.
+								</p>
+								<ul className="pricing-list">
+									<li>1-on-1 live sessions over Discord</li>
+									<li>Luau, gameplay systems, and UI</li>
+									<li>Hands-on help with your own project</li>
+								</ul>
+								<div className="pricing-foot">
+									<a
+										className="button button--ghost button--small"
+										href="#contact">
+										Book a session
+									</a>
+								</div>
+							</article>
+						</div>
+
+						<div className="payment-bar">
+							<div className="payment-copy">
+								<strong>Payment methods</strong>
+								<span>Crypto and Robux only - no PayPal, card, or bank transfers.</span>
+							</div>
+							<div className="payment-methods">
+								<span className="payment-badge">
+									<FaCoins
+										size={13}
+										aria-hidden="true"
+									/>
+									Crypto
+								</span>
+								<span className="payment-badge">
+									<RobloxIcon size={14} />
+									Robux
+								</span>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section
+					className="section"
 					id="contact"
 					aria-labelledby="contact-title">
 					<div className="wrap">
@@ -191,7 +285,7 @@ export default function Home() {
 								<h2 id="contact-title">Let’s work together</h2>
 								<p>
 									Discord is the quickest way to reach me. Send a short description of what you’re
-									building and I’ll reply with a scope and price.
+									building or want to learn and I’ll get back to you.
 								</p>
 								<div className="contact-status">
 									<Status
@@ -201,6 +295,10 @@ export default function Home() {
 									<Status
 										label="Long-term"
 										open={LONG_TERM_OPEN}
+									/>
+									<Status
+										label="Tutoring"
+										open={TUTORING_OPEN}
 									/>
 								</div>
 								<div className="contact-actions">
